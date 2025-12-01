@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏭 ТМА-ERP - Производственная система</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- ШАПКА -->
+        <header class="app-header">
+            <h1 class="app-title">ТМА-ERP</h1>
+            <div class="user-info">
+                <span class="user-role">Super_admin</span>
+                <span class="user-section">Участок: Администрация</span>
+                <button class="logout-btn" onclick="logout()">Выход</button>
+            </div>
+            <div class="telegram-id">
+                Ваш Telegram ID: <strong id="tgId">949765279</strong>
+            </div>
+        </header>
+
+        <!-- ОСНОВНОЙ КОНТЕНТ -->
+        <main class="app-main">
+            <!-- БЛОК УПРАВЛЕНИЕ -->
+            <section class="management-section">
+                <h2>📊 Управление</h2>
+                <div class="cards-grid">
+                    <div class="card" onclick="openModule('users')">
+                        <div class="card-icon">👥</div>
+                        <h3>Пользователи</h3>
+                        <p>Назначение ролей и PIN</p>
+                    </div>
+                    
+                    <div class="card" onclick="openModule('sections')">
+                        <div class="card-icon">🏗️</div>
+                        <h3>Участки</h3>
+                        <p>Добавление/удаление/редактирование</p>
+                    </div>
+                    
+                    <div class="card" onclick="openModule('products')">
+                        <div class="card-icon">📦</div>
+                        <h3>Типы ПФ</h3>
+                        <p>Изделия и полуфабрикаты</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- БЛОК МОНИТОРИНГ -->
+            <section class="monitoring-section">
+                <h2>📈 Мониторинг</h2>
+                <div class="cards-grid">
+                    <div class="card" onclick="createOrder()">
+                        <div class="card-icon">➕</div>
+                        <h3>Создать Заявку (Тест)</h3>
+                        <p>Проверить рабочий флоу</p>
+                    </div>
+                    
+                    <div class="card" onclick="openModule('stats')">
+                        <div class="card-icon">📊</div>
+                        <h3>Статистика</h3>
+                        <p>Просмотр прогресса и отчетов</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ДЕМО ДАННЫЕ -->
+            <section class="demo-section">
+                <h3>📋 Активные заявки</h3>
+                <div id="ordersList" class="orders-list">
+                    <!-- Загрузится через JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- ФУТЕР -->
+        <footer class="app-footer">
+            <div class="status">
+                <span class="status-dot"></span>
+                <span id="statusText">✅ Онлайн</span>
+            </div>
+            <div class="version">ТМА-ERP v1.0 | GitHub Pages</div>
+        </footer>
+    </div>
+
+    <!-- МОДАЛЬНЫЕ ОКНА -->
+    <div id="modal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- ПОДКЛЮЧАЕМ JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>

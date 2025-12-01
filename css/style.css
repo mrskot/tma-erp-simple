@@ -1,0 +1,273 @@
+﻿/* Основные стили */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+    color: #333;
+}
+
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+/* ШАПКА */
+.app-header {
+    background: #2d3748;
+    color: white;
+    padding: 25px;
+    border-bottom: 1px solid #4a5568;
+}
+
+.app-title {
+    font-size: 2.5em;
+    margin-bottom: 15px;
+    background: linear-gradient(to right, #fff, #a8edea);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.user-role {
+    background: #4CAF50;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+.user-section {
+    color: #cbd5e0;
+    font-size: 0.95em;
+}
+
+.logout-btn {
+    background: rgba(255, 59, 48, 0.2);
+    color: #ff3b30;
+    border: 1px solid #ff3b30;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-left: auto;
+    transition: all 0.3s;
+}
+
+.logout-btn:hover {
+    background: #ff3b30;
+    color: white;
+}
+
+.telegram-id {
+    background: rgba(0, 123, 255, 0.1);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.9em;
+    color: #2d3748;
+    margin-top: 10px;
+}
+
+/* ОСНОВНОЙ КОНТЕНТ */
+.app-main {
+    padding: 30px;
+}
+
+h2 {
+    color: #2d3748;
+    margin: 30px 0 20px;
+    font-size: 1.8em;
+    border-left: 4px solid #667eea;
+    padding-left: 15px;
+}
+
+.management-section, .monitoring-section {
+    margin-bottom: 40px;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: #f7fafc;
+    border-radius: 15px;
+    padding: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #e2e8f0;
+    text-align: center;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+    background: white;
+    border-color: #667eea;
+}
+
+.card-icon {
+    font-size: 3em;
+    margin-bottom: 15px;
+}
+
+.card h3 {
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 1.3em;
+}
+
+.card p {
+    color: #718096;
+    font-size: 0.95em;
+    line-height: 1.5;
+}
+
+/* ДЕМО СЕКЦИЯ */
+.demo-section {
+    background: #f7fafc;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 40px;
+}
+
+.orders-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.order-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border-left: 4px solid #48bb78;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.order-id {
+    font-weight: bold;
+    color: #2d3748;
+}
+
+/* ФУТЕР */
+.app-footer {
+    background: #f7fafc;
+    padding: 20px;
+    text-align: center;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status-dot {
+    width: 10px;
+    height: 10px;
+    background: #48bb78;
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.5; }
+    100% { opacity: 1; }
+}
+
+.version {
+    color: #718096;
+    font-size: 0.9em;
+}
+
+/* МОДАЛЬНОЕ ОКНО */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #718096;
+}
+
+.close:hover {
+    color: #2d3748;
+}
+
+/* АДАПТИВНОСТЬ */
+@media (max-width: 768px) {
+    .app-container {
+        border-radius: 0;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .user-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .logout-btn {
+        margin-left: 0;
+        margin-top: 10px;
+        width: 100%;
+    }
+    
+    .app-footer {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
